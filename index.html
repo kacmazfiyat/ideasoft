@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>Asistan PRO — Mobil Ürün Yükleme</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #059669;
+      --accent: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      max-width: 100%;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 640px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar {
+      flex: 0 0 auto;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 14.5px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1 1 auto;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .app-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .photo-picker {
+      border: 1.5px dashed #38bdf8;
+      background: rgba(2, 132, 199, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .photo-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-ghost {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #475569;
+      aspect-ratio: 1 / 1;
+      background: #0f172a;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      border: 1px solid #64748b;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .summary-cell {
+      background: #1e293b;
+      border-radius: 9px;
+      padding: 8px 10px;
+      border: 1px solid #334155;
+      min-width: 0;
+    }
+
+    .summary-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .summary-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .targets-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      flex-shrink: 0;
+    }
+
+    .app-footer {
+      flex: 0 0 auto;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px 10px 14px;
+      z-index: 20;
+    }
+
+    .app-footer-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-new-product {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .btn-submit {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      word-break: break-word;
+    }
+
+    .settings-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-drawer.open {
+      display: flex;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Asistan PRO Mobil</span>
+      </div>
+      <button type="button" class="top-btn" id="toggleSettingsBtn">⚙️ Ayarlar</button>
+    </header>
+
+    <main class="app-scroll" id="appScroll">
+      <div class="card settings-drawer" id="settingsPanel">
+        <div class="card-title">
+          <span>⚙️ Sunucu, Kur & Mağaza Ayarları</span>
+          <button type="button" class="btn-ghost" id="closeSettingsBtn" style="padding:6px 10px; font-size:11.5px;">Kapat</button>
+        </div>
+
+        <div>
+          <label for="cfgGasUrl">Google Apps Script Web App URL</label>
+          <input type="text" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="cfgKar">Hedef Kâr (%)</label>
+            <input type="number" id="cfgKar" step="0.1" value="25" />
+          </div>
+          <div>
+            <label for="cfgKdv">Varsayılan KDV (%)</label>
+            <select id="cfgKdv">
+              <option value="1">%1</option>
+              <option value="10">%10</option>
+              <option value="20" selected>%20</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfgAmbalaj">Ambalaj (₺)</label>
+            <input type="number" id="cfgAmbalaj" step="0.01" value="5" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="cfgPaytr">PayTR Sabit Ücret (₺)</label>
+            <input type="number" id="cfgPaytr" step="0.01" value="0" />
+          </div>
+          <div>
+            <label for="cfgStok">Varsayılan Stok</label>
+            <input type="number" id="cfgStok" step="1" value="10" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="cfgIdeaDomain">IdeaSoft Mağaza URL</label>
+            <input type="text" id="cfgIdeaDomain" placeholder="https://amazonavm.myideasoft.com" />
+          </div>
+          <div>
+            <label for="cfgIdeaToken">IdeaSoft Access Token</label>
+            <input type="password" id="cfgIdeaToken" placeholder="Bearer token (opsiyonel)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="cfgIdeaCat">IdeaSoft Kategori ID</label>
+            <input type="text" id="cfgIdeaCat" value="469958" />
+          </div>
+          <div>
+            <label for="cfgIdeaBrand">IdeaSoft Marka ID</label>
+            <input type="text" id="cfgIdeaBrand" value="146551" />
+          </div>
+        </div>
+
+        <div>
+          <label for="cfgGeminiKey">Gemini API Key (Başlık, Görsel Analizi & Açıklama İçin)</label>
+          <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
+        </div>
+
+        <div>
+          <label for="cfgPinInput">Ayarlar PIN Kodu (Yeni PIN Belirle / Güncelle — Boşsa Kaldırılır)</label>
+          <input type="password" id="cfgPinInput" placeholder="Örn: 1234 (opsiyonel)" autocomplete="new-password" />
+          <div class="hint" id="pinStatusHint">PIN durumu kontrol ediliyor...</div>
+        </div>
+
+        <label class="check-row" style="padding:8px 10px;">
+          <input type="checkbox" id="cfgAiCreativeTitle" checked />
+          <span>Gemini AI ile ürün adı, not ve görsellerden satış/SEO/GEO odaklı başlık ve açıklama üret</span>
+        </label>
+
+        <div class="grid-2">
+          <button type="button" class="btn-secondary" id="saveSettingsBtn">💾 Ayarları Telefona Kaydet</button>
+          <button type="button" class="btn-ghost" id="resetSettingsBtn">🔄 Ayarları Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🖼️ 1. Ürün Görselleri</span>
+          <span id="photoCountBadge" style="font-size:11.5px; color:#cbd5e1;">0 seçili</span>
+        </div>
+
+        <div class="photo-picker">
+          <div style="font-size:13px; font-weight:800; color:#e2e8f0;">
+            WhatsApp'tan kaydettiğiniz veya galerideki fotoğrafları seçin
+          </div>
+          <div class="hint">Birden fazla fotoğraf seçebilirsiniz; ilk fotoğraf vitrin görseli olur.</div>
+          <div class="photo-actions">
+            <button type="button" class="btn-secondary" id="pickGalleryBtn">📁 Galeri / Dosya Seç</button>
+            <button type="button" class="btn-ghost" id="pickCameraBtn">📷 Kamera</button>
+            <button type="button" class="btn-ghost" id="clearPhotosBtn">🗑️ Temizle</button>
+          </div>
+          <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" />
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+        </div>
+
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📦 2. Ürün Bilgileri & Toptancı Notu</span></div>
+
+        <div style="margin-bottom:10px;">
+          <label for="prodName">Ürün Adı</label>
+          <input type="text" id="prodName" placeholder="Örn: 3 Katmanlı Petek Wok Tava 24 Cm" />
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label for="rawNote">Toptancı Notu / Kısa Özellikler (Opsiyonel)</label>
+          <textarea id="rawNote" rows="2" placeholder="WhatsApp'tan kopyaladığınız not veya özellikler..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="supplierName">Tedarikçi (Opsiyonel)</label>
+            <input type="text" id="supplierName" placeholder="Örn: Akpa / WhatsApp" />
+          </div>
+          <div>
+            <label for="skuCode">Stok Kodu / Barkod</label>
+            <input type="text" id="skuCode" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>💶 3. Fiyat, KDV & EUR Kuru</span>
+          <button type="button" class="btn-ghost" id="refreshRateBtn" style="padding:5px 10px; font-size:11.5px;">↻ Kur Çek</button>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="costTl">Alış Fiyatı (TL)</label>
+            <input type="number" id="costTl" step="0.01" placeholder="0.00" />
+          </div>
+          <div>
+            <label for="profitPct">Kâr (%)</label>
+            <input type="number" id="profitPct" step="0.1" value="25" />
+          </div>
+          <div>
+            <label for="vatPct">KDV (%)</label>
+            <select id="vatPct">
+              <option value="1">%1</option>
+              <option value="10">%10</option>
+              <option value="20" selected>%20</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label for="saleTl">Önerilen / Satış Fiyatı (TL)</label>
+            <input type="number" id="saleTl" step="0.01" placeholder="0.00" />
+          </div>
+          <div>
+            <label for="eurRate">EUR / TRY Kuru</label>
+            <input type="number" id="eurRate" step="0.0001" value="55.74" />
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-cell">
+            <div class="summary-label">IdeaSoft Maliyet (EUR)</div>
+            <div class="summary-val" id="sumIdeaCost">0.00 €</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-label">IdeaSoft Satış (EUR)</div>
+            <div class="summary-val" id="sumIdeaSale">0.00 €</div>
+          </div>
+        </div>
+        <div class="hint" id="rateSourceHint">Kur kaynağı bekleniyor...</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🚀 4. Yükleme Hedefleri</span></div>
+        <div class="targets-row">
+          <label class="check-row">
+            <input type="checkbox" id="chkSheets" checked />
+            <span>📊 Google Sheets + Drive</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkIdeaSoft" checked />
+            <span>🛒 IdeaSoft Mağazam</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="status-box" id="statusBox"></div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <button type="button" class="btn-new-product" id="newProductBtn">➕ Yeni Ürünü Yükle</button>
+        <button type="button" class="btn-submit" id="uploadBtn">🚀 Seçili Platformlara Yükle</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+
+      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyI2zPRe0NNlvQc_7Vuz98AM8mlrlUZJT638ZCkark6NSSQ9VgKzIHX18mAliPGwOJi/exec";
+      const DEFAULT_IDEASOFT_DOMAIN = "https://amazonavm.myideasoft.com";
+      const CFG_KEY = "asistan_mobil_cfg_v1";
+
+      const el = (id) => document.getElementById(id);
+
+      function syncViewportHeight() {
+        const shell = document.querySelector(".app-shell");
+        if (!shell) return;
+        const vv = window.visualViewport;
+        const h = vv && vv.height ? Math.round(vv.height) : window.innerHeight;
+        if (h && h > 240) {
+          shell.style.height = `${h}px`;
+        }
+      }
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncViewportHeight);
+      }
+      window.addEventListener("resize", syncViewportHeight);
+
+      function setStatus(type, htmlMsg) {
+        const box = el("statusBox");
+        if (!box) return;
+        box.style.display = "block";
+        box.style.background = type === "loading" ? "#fef3c7" : (type === "success" ? "#dcfce7" : "#fee2e2");
+        box.style.color = type === "loading" ? "#92400e" : (type === "success" ? "#166534" : "#991b1b");
+        box.innerHTML = htmlMsg;
+        if (box.scrollIntoView) {
+          try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+      }
+
+      window.addEventListener("error", function (ev) {
+        setStatus("error", `❌ Sayfa Hatası: ${ev && ev.message ? ev.message : "Bilinmeyen hata"}`);
+      });
+
+      window.addEventListener("unhandledrejection", function (ev) {
+        const reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : "Bilinmeyen işlem hatası";
+        setStatus("error", `❌ İşlem Hatası: ${reason}`);
+      });
+
+      function getDefaultConfig() {
+        return {
+          gasUrl: DEFAULT_GAS_URL,
+          hedefKarMarji: 25,
+          varsayilanKdv: 20,
+          varsayilanAmbalaj: 5,
+          paytrKomisyon: 0,
+          varsayilanStok: 10,
+          ideasoftDomain: DEFAULT_IDEASOFT_DOMAIN,
+          ideasoftAccessToken: "",
+          ideasoftCategoryId: "469958",
+          ideasoftBrandId: "146551",
+          geminiApiKey: "",
+          aiCreativeTitleFromShortName: true,
+          manuelEurKuru: 55.74,
+          settingsPinHash: ""
+        };
+      }
+
+      let cfg = getDefaultConfig();
+      try {
+        if (typeof localStorage !== "undefined") {
+          const saved = localStorage.getItem(CFG_KEY);
+          if (saved) cfg = Object.assign({}, cfg, JSON.parse(saved));
+        }
+      } catch (e) {}
+
+      let selectedImages = [];
+
+      function sanitizeTextForSeoGeo(str) {
+        return String(str || "")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\b(?:sürmene|surmene)\s+değil\b/gi, " ")
+          .replace(/\[GÖRSEL ÖNERİSİ:[^\]]*\]/gi, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function sanitizeRichHtml(rawHtml, fallbackTitle, fallbackNote, fallbackSku, imageCount) {
+        let html = String(rawHtml || "")
+          .replace(/```html\s*/gi, "")
+          .replace(/```\s*/g, "")
+          .replace(/<script[\s\S]*?<\/script>/gi, "")
+          .replace(/<style[\s\S]*?<\/style>/gi, "")
+          .replace(/<img[^>]*>/gi, "")
+          .replace(/\[GÖRSEL ÖNERİSİ:[^\]]*\]/gi, "")
+          .trim();
+
+        html = html.replace(/<([a-z0-9]+)(\s+[^>]*)?>/gi, (match, tagName, attrs) => {
+          const t = String(tagName || "").toLowerCase();
+          const allowed = ["h2", "h3", "p", "ul", "ol", "li", "strong", "b", "em", "br"];
+          if (!allowed.includes(t)) return "";
+          if (t === "br") return "<br />";
+          if (!attrs) return `<${t}>`;
+          const commentSlotMatch = String(attrs).match(/<!--\s*IMG_SLOT_(\d+)\s*-->/i);
+          if (commentSlotMatch) return `<${t}><!-- IMG_SLOT_${commentSlotMatch[1]} -->`;
+          return `<${t}>`;
+        });
+
+        const cleanPlain = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        if (!cleanPlain || cleanPlain.length < 40) {
+          return buildRichFallbackHtml(fallbackTitle, fallbackNote, fallbackSku, imageCount);
+        }
+
+        const nImgs = Math.max(0, parseInt(imageCount, 10) || 0);
+        for (let i = 1; i <= Math.min(8, nImgs); i++) {
+          const slotToken = `<!-- IMG_SLOT_${i} -->`;
+          if (!html.includes(slotToken)) {
+            html += `\n<p>${slotToken}</p>`;
+          }
+        }
+        return html;
+      }
+
+      function limitSeoGeoLength(text, maxChars) {
+        const clean = String(text || "").replace(/\s+/g, " ").trim();
+        if (!clean || clean.length <= maxChars) return clean;
+        const sliced = clean.slice(0, maxChars);
+        const lastSpace = sliced.lastIndexOf(" ");
+        const cut = lastSpace > Math.floor(maxChars * 0.55) ? sliced.slice(0, lastSpace) : sliced;
+        return cut.replace(/[,;:\-–—]+$/g, "").trim() || clean.slice(0, maxChars).trim();
+      }
+
+      function toSeoFileSlug(title, sku, index) {
+        const idx = index || 1;
+        const ascii = String(title || "urun")
+          .replace(/ğ/g, "g").replace(/Ğ/g, "g")
+          .replace(/ü/g, "u").replace(/Ü/g, "u")
+          .replace(/ş/g, "s").replace(/Ş/g, "s")
+          .replace(/ı/g, "i").replace(/İ/g, "i")
+          .replace(/ö/g, "o").replace(/Ö/g, "o")
+          .replace(/ç/g, "c").replace(/Ç/g, "c")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 48) || "urun";
+        const skuPart = String(sku || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 16);
+        return skuPart ? `${ascii}-${skuPart}-${idx}.jpg` : `${ascii}-${idx}.jpg`;
+      }
+
+      function detectCategoryToneType(title, note) {
+        const bag = `${title || ""} ${note || ""}`.toLocaleLowerCase("tr-TR");
+        if (/(?:masat|kıyma|kiyma|kasap|kanca|çengel|bıçak|bicak|no\s*\d+|12|22|32)/i.test(bag)) {
+          return "Kasap_Ekipman";
+        }
+        if (/(?:tava|tencere|süzgeç|suzgec|rende|mutfak|çelik|celik|paslanmaz|granit|döküm|dokum)/i.test(bag)) {
+          return "Mutfak_Ekipman";
+        }
+        return "Zuccaciye";
+      }
+
+      function buildRichFallbackHtml(safeTitle, safeNote, safeSku, imageCount) {
+        const nImgs = Math.max(0, parseInt(imageCount, 10) || 0);
+        const imageSlots = [];
+        for (let i = 1; i <= Math.min(8, nImgs); i++) {
+          imageSlots.push(`<p><!-- IMG_SLOT_${i} --></p>`);
+        }
+
+        const noteSegment = safeNote
+          ? `Ürün notlarında belirtilen <strong>${safeNote}</strong> özellikleri, kullanım sürecinde doğrudan işlevsellik ve pratiklik sağlar.`
+          : "Günlük ve profesyonel kullanımda dengeli kontrol ve pratik kullanım sunmak üzere tasarlanmıştır.";
+
+        const faqList = [
+          {
+            q: `${safeTitle} hangi temel avantajları sunar?`,
+            a: `${safeTitle}, ${safeNote || "ürün yapısı ve ölçü dengesi"} sayesinde düzenli çalışmalarda istikrarlı performans ve pratik kullanım sağlar.`
+          },
+          {
+            q: `${safeTitle} kimler ve hangi ortamlar için uygundur?`,
+            a: `Ev mutfaklarından yoğun tempolu hazırlık alanlarına kadar, ${safeTitle} niteliğinde dayanıklı ve kullanışlı ekipman arayan herkes için uygundur.`
+          },
+          {
+            q: `Satın almadan önce hangi ölçülere ve detaylara dikkat edilmelidir?`,
+            a: `Çalışma alanınızın ölçüleri, kullanım sıklığınız ve ${safeNote || "ürün teknik özellikleri"} birlikte değerlendirilmelidir.`
+          },
+          {
+            q: `${safeTitle} nasıl temizlenmeli ve muhafaza edilmelidir?`,
+            a: `Her kullanım sonrasında uygun şekilde temizlenip tamamen kurulanması ve nemden uzak saklanması ürün ömrünü uzatır.`
+          },
+          {
+            q: `Sipariş ve destek süreçlerinde hangi stok kodu belirtilmelidir?`,
+            a: `Tüm kayıt, kontrol ve talep işlemlerinde <strong>${safeSku}</strong> stok kodu esas alınır.`
+          }
+        ];
+
+        const faqHtml = faqList.map((item, idx) =>
+          `<h3>${idx + 1}. ${item.q}</h3>\n<p>${item.a}</p>`
+        ).join("\n");
+
+        return [
+          `<h2>${safeTitle} — Teknik ve Kullanım Rehberi</h2>`,
+          `<p><strong>Ürün Özeti:</strong> ${safeTitle}, iş akışını hızlandırmak ve güvenilir sonuç almak isteyen kullanıcılar için hazırlanmış nitelikli bir çözümdür. ${noteSegment}</p>`,
+          ...imageSlots,
+          `<h2>Neden Tercih Edilir ve Nerelerde Kullanılır?</h2>`,
+          `<p>${safeTitle}, düzenli kullanımda el ergonomisi, malzeme dayanımı ve dengeli çalışma karakteri sunar. ${safeNote ? `${safeNote} bilgisiyle uyumlu yapısı sayesinde` : "Sade ve işlevsel yapısı sayesinde"} hazırlık ve uygulama adımlarında zaman kazandırır.</p>`,
+          `<h2>Öne Çıkan Detaylar</h2>`,
+          `<ul>`,
+          `<li><strong>Model / Ürün Adı:</strong> ${safeTitle}</li>`,
+          safeNote ? `<li><strong>Teknik / Toptancı Notu:</strong> ${safeNote}</li>` : `<li><strong>Kullanım Tipi:</strong> Pratik ve düzenli kullanıma uygun yapı</li>`,
+          `<li><strong>Stok Kodu:</strong> ${safeSku}</li>`,
+          `</ul>`,
+          `<h2>Sıkça Sorulan Sorular</h2>`,
+          faqHtml
+        ].join("\n");
+      }
+
+      function buildSlottedSeoGeoPackage(rawName, rawNote, rawSku, imageCount, brandName, baseKeywords) {
+        const count = imageCount || 0;
+        const brand = brandName || "KacmazFiyat";
+        const safeTitle = sanitizeTextForSeoGeo(rawName) || "Ürün";
+        const safeNote = sanitizeTextForSeoGeo(rawNote);
+        const safeSku = String(rawSku || "-").trim();
+        const kategoriTipi = detectCategoryToneType(safeTitle, safeNote);
+        const aciklamaHtml = buildRichFallbackHtml(safeTitle, safeNote, safeSku, count);
+        const extraDetailHtml = `<p><strong>Kullanım Alanı ve Hedef Kitle:</strong> ${safeTitle}, ${safeNote || "günlük kullanımda pratik ve güvenilir çözüm sunan yapısı"} ile ilgili tüm kullanıcılar ve uygulama alanları için uygundur.</p>`;
+
+        const metaBaslik = limitSeoGeoLength(`${safeTitle} | ${brand}`, 60);
+        const metaAciklama = limitSeoGeoLength(
+          `${safeTitle}${safeNote ? ` (${safeNote})` : ""} — detaylı özellikler, kullanım avantajları ve avantajlı fiyatlarla ${brand}'da.`,
+          155
+        );
+
+        const titleLower = safeTitle.toLocaleLowerCase("tr-TR");
+        const noteLower = safeNote.toLocaleLowerCase("tr-TR");
+        const seedKw = [
+          titleLower,
+          noteLower,
+          `${titleLower} özellikleri`,
+          `${titleLower} kullanımı`,
+          `${titleLower} modelleri`,
+          `${titleLower} fiyatları`,
+          `${titleLower} satın al`,
+          ...String(baseKeywords || "").split(",").map((x) => sanitizeTextForSeoGeo(x).toLocaleLowerCase("tr-TR"))
+        ].filter(Boolean);
+
+        const uniqueKw = [];
+        const seenKw = new Set();
+        for (const kw of seedKw) {
+          const cleanKw = limitSeoGeoLength(kw, 38);
+          if (cleanKw.length >= 2 && !seenKw.has(cleanKw)) {
+            seenKw.add(cleanKw);
+            uniqueKw.push(cleanKw);
+          }
+          if (uniqueKw.length >= 15) break;
+        }
+
+        const totalSlots = Math.max(1, parseInt(count, 10) || 1);
+        const metaList = [];
+        for (let i = 0; i < totalSlots; i++) {
+          metaList.push({
+            gorsel_index: i,
+            slot_kodu: `IMG_SLOT_${i + 1}`,
+            seo_dosya_adi: toSeoFileSlug(safeTitle, safeSku, i + 1),
+            alt_text: limitSeoGeoLength(
+              i === 0
+                ? `${safeTitle}${safeNote ? ` - ${safeNote}` : ""} ürün görünümü`
+                : `${safeTitle} detay ve kullanım görünümü ${i + 1}`,
+              125
+            ),
+            geo_notu: limitSeoGeoLength(
+              `${safeTitle} (${safeSku}) için ${i === 0 ? "ana ürün" : `${i + 1}. detay`} görseli; ${safeNote || "doğru kullanım ve ölçü referansı"} sunar.`,
+              180
+            )
+          });
+        }
+
+        return {
+          kategori_tipi: kategoriTipi,
+          seo_baslik: metaBaslik,
+          meta_aciklama: metaAciklama,
+          aciklama_html: aciklamaHtml,
+          extraDetailHtml,
+          metaKeywords: uniqueKw.join(", "),
+          metaList
+        };
+      }
+
+      async function generateWithGemini(apiKey, prodName, rawNote, sku, supplier, b64List, baseImageItems) {
+        const cleanKey = String(apiKey || "").trim();
+        if (!cleanKey) return null;
+
+        const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash"];
+        const slotHint = b64List.length > 0
+          ? Array.from({ length: b64List.length }, (_, k) => `<!-- IMG_SLOT_${k + 1} -->`).join(", ")
+          : "Görsel slotu yok";
+
+        const promptText = [
+          "Sen Türkiye e-ticaret pazaryerleri ve IdeaSoft mağazaları için uzman bir ürün editörü, SEO ve GEO metin yazarısın.",
+          "Görevin: Verilen ürün adı, toptancı notu, tedarikçi, stok kodu ve varsa ürün görsellerini inceleyerek müşteriyi ikna eden, akıcı, özgün, doğal Türkçe ve SEO/GEO uyumlu bir ürün paketi üretmek.",
+          "KESİN KURALLAR:",
+          "1. Yalnızca geçerli bir JSON objesi döndür (```json veya markdown kullanma).",
+          "2. aciklama_html içinde kesinlikle kalıp/tekrarlayıcı şablon cümleleri kullanma; görsellerde ve notta görünen ölçü, malzeme, marka, model, renk, menşei ve kullanım avantajlarını akıcı paragraflarla ve madde listeleriyle anlat.",
+          "3. aciklama_html içinde ASLA <img> etiketi veya sahte görsel URL yazma.",
+          `4. Görsel adedi ${b64List.length}. Görsel slotları: ${slotHint}. Uygun bölümlerde yorum slotlarını koru.`,
+          "5. Sadece <h2>, <h3>, <p>, <ul>, <li>, <strong> etiketlerini kullan; style, class, id veya inline CSS ekleme.",
+          "6. En altta <h2>Sıkça Sorulan Sorular</h2> başlığı altında 5 adet özgün soru (<h3>) ve net cevap (<p>) oluştur.",
+          "7. JSON alanları: urun_basligi (max 110 karakter), kategori_tipi, seo_baslik (max 60 karakter), meta_aciklama (max 155 karakter), meta_keywords (virgülle ayrılmış 8-14 anahtar kelime), aciklama_html, gorsel_alt_listesi (her görsel için kısa SEO alt metin dizisi), gorsel_geo_listesi (her görsel için kısa GEO bağlam açıklaması dizisi).",
+          `Ürün Adı: ${prodName}`,
+          `Toptancı Notu: ${rawNote || "Belirtilmedi"}`,
+          `Tedarikçi: ${supplier || "Belirtilmedi"}`,
+          `Stok Kodu: ${sku}`
+        ].join("\n");
+
+        const parts = [{ text: promptText }];
+        const maxVisionImgs = Math.min(4, b64List.length);
+        for (let i = 0; i < maxVisionImgs; i++) {
+          const item = baseImageItems[i] || {};
+          if (item.base64) {
+            parts.push({
+              inline_data: {
+                mime_type: item.mimeType || "image/jpeg",
+                data: item.base64
+              }
+            });
+          }
+        }
+
+        for (let m = 0; m < modelsToTry.length; m++) {
+          const modelName = modelsToTry[m];
+          try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: {
+                  temperature: 0.65,
+                  responseMimeType: "application/json"
+                }
+              })
+            });
+
+            if (!resp.ok) continue;
+            const data = await resp.json();
+            const candidateText = (((data || {}).candidates || [])[0] || {}).content
+              ? (data.candidates[0].content.parts || []).map((p) => p.text || "").join("")
+              : "";
+
+            if (!candidateText) continue;
+
+            let parsed = null;
+            try {
+              parsed = JSON.parse(candidateText);
+            } catch (eParse) {
+              const jsonMatch = candidateText.match(/\{[\s\S]*\}/);
+              if (jsonMatch) {
+                parsed = JSON.parse(jsonMatch[0]);
+              }
+            }
+
+            if (parsed && typeof parsed === "object") {
+              return parsed;
+            }
+          } catch (eModel) {}
+        }
+
+        return null;
+      }
+
+      async function sha256Hex(plainText) {
+        const text = String(plainText || "");
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+          try {
+            const enc = new TextEncoder().encode(text);
+            const buf = await window.crypto.subtle.digest("SHA-256", enc);
+            return Array.from(new Uint8Array(buf))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+          } catch (e) {}
+        }
+        let hash = 0;
+        for (let i = 0; i < text.length; i++) {
+          hash = ((hash << 5) - hash) + text.charCodeAt(i);
+          hash |= 0;
+        }
+        return "fallback_" + Math.abs(hash).toString(16);
+      }
+
+      function updatePinHint() {
+        const hintEl = el("pinStatusHint");
+        if (!hintEl) return;
+        hintEl.innerText = cfg.settingsPinHash
+          ? "🔒 Aktif PIN koruması var. Değiştirmek için yeni PIN yazın veya kaldırmak için boş bırakıp kaydedin."
+          : "🔓 Şu an PIN tanımlı değil. İsterseniz yeni bir PIN belirleyebilirsiniz.";
+      }
+
+      async function verifySettingsPin(expectedHash) {
+        if (!expectedHash) return true;
+        try {
+          if (typeof sessionStorage !== "undefined" && sessionStorage.getItem("asistan_mobil_pin_ok") === "1") {
+            return true;
+          }
+        } catch (e) {}
+        const entered = prompt("Ayarlar paneline erişmek için PIN kodunu girin:");
+        if (entered === null) return false;
+        const enteredHash = await sha256Hex(entered.trim());
+        if (enteredHash === expectedHash) {
+          try {
+            if (typeof sessionStorage !== "undefined") sessionStorage.setItem("asistan_mobil_pin_ok", "1");
+          } catch (e) {}
+          return true;
+        }
+        alert("Hatalı PIN kodu.");
+        return false;
+      }
+
+      function generateSku(supplier) {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        const rnd = Math.floor(1000 + Math.random() * 9000);
+        const pref = (supplier || "MOB").replace(/[^a-zA-Z0-9]/g, "").slice(0, 3).toUpperCase() || "MOB";
+        return `${pref}-${y}${m}${d}-${rnd}`;
+      }
+
+      function populateFormFromCfg() {
+        if (el("cfgGasUrl")) el("cfgGasUrl").value = cfg.gasUrl || DEFAULT_GAS_URL;
+        if (el("cfgKar")) el("cfgKar").value = cfg.hedefKarMarji !== undefined ? cfg.hedefKarMarji : 25;
+        if (el("cfgKdv")) el("cfgKdv").value = cfg.varsayilanKdv !== undefined ? cfg.varsayilanKdv : 20;
+        if (el("cfgAmbalaj")) el("cfgAmbalaj").value = cfg.varsayilanAmbalaj !== undefined ? cfg.varsayilanAmbalaj : 5;
+        if (el("cfgPaytr")) el("cfgPaytr").value = cfg.paytrKomisyon !== undefined ? cfg.paytrKomisyon : 0;
+        if (el("cfgStok")) el("cfgStok").value = cfg.varsayilanStok !== undefined ? cfg.varsayilanStok : 10;
+        if (el("cfgIdeaDomain")) el("cfgIdeaDomain").value = cfg.ideasoftDomain || DEFAULT_IDEASOFT_DOMAIN;
+        if (el("cfgIdeaToken")) el("cfgIdeaToken").value = cfg.ideasoftAccessToken || "";
+        if (el("cfgIdeaCat")) el("cfgIdeaCat").value = cfg.ideasoftCategoryId || "469958";
+        if (el("cfgIdeaBrand")) el("cfgIdeaBrand").value = cfg.ideasoftBrandId || "146551";
+        if (el("cfgGeminiKey")) el("cfgGeminiKey").value = cfg.geminiApiKey || "";
+        if (el("cfgPinInput")) el("cfgPinInput").value = "";
+        if (el("cfgAiCreativeTitle")) el("cfgAiCreativeTitle").checked = cfg.aiCreativeTitleFromShortName !== undefined ? Boolean(cfg.aiCreativeTitleFromShortName) : true;
+        updatePinHint();
+        if (el("profitPct")) el("profitPct").value = cfg.hedefKarMarji !== undefined ? cfg.hedefKarMarji : 25;
+        if (el("vatPct")) el("vatPct").value = cfg.varsayilanKdv !== undefined ? cfg.varsayilanKdv : 20;
+        if (el("eurRate")) el("eurRate").value = cfg.manuelEurKuru || 55.74;
+        if (el("skuCode")) el("skuCode").value = generateSku(el("supplierName") ? el("supplierName").value : "");
+      }
+
+      function computeUnifiedPricing(opts) {
+        const cost = parseFloat(opts.costTl) || 0;
+        const kar = parseFloat(opts.profitPct) || 0;
+        const kdv = parseFloat(opts.vatPct) || 20;
+        const amb = parseFloat(opts.packagingTl) || 0;
+        const paytr = parseFloat(opts.paytrFeeTl) || 0;
+        const rate = parseFloat(opts.eurRate) || 55.74;
+        const kdvFactor = 1 + kdv / 100;
+        const suggestedSaleTl = cost > 0 ? Math.ceil((cost * (1 + kar / 100)) * kdvFactor + amb + paytr) : 0;
+
+        return {
+          costTl: cost,
+          suggestedSaleTl,
+          costExVatTl: cost > 0 ? Number((cost / kdvFactor).toFixed(4)) : 0,
+          computeSaleExVatTl: (saleTlVal) => {
+            const s = parseFloat(saleTlVal) || 0;
+            return s > 0 ? Number((s / kdvFactor).toFixed(4)) : 0;
+          },
+          computeEurAmount: (tlAmount) => {
+            const amt = parseFloat(tlAmount) || 0;
+            return (amt > 0 && rate > 0) ? Number((amt / rate).toFixed(2)) : 0;
+          }
+        };
+      }
+
+      function calcPricing(autoSale) {
+        const shouldAuto = autoSale !== undefined ? autoSale : true;
+        const cost = parseFloat(el("costTl") ? el("costTl").value : 0) || 0;
+        const kar = parseFloat(el("profitPct") ? el("profitPct").value : 0) || 0;
+        const kdv = parseFloat(el("vatPct") ? el("vatPct").value : 20) || 20;
+        const amb = parseFloat(cfg.varsayilanAmbalaj) || 0;
+        const paytr = parseFloat(cfg.paytrKomisyon) || 0;
+        const rate = parseFloat(el("eurRate") ? el("eurRate").value : 55.74) || 55.74;
+        const unified = computeUnifiedPricing({ costTl: cost, profitPct: kar, vatPct: kdv, packagingTl: amb, paytrFeeTl: paytr, eurRate: rate });
+        if (shouldAuto && el("saleTl")) {
+          el("saleTl").value = cost > 0 ? unified.suggestedSaleTl : "";
+        }
+        const saleTl = parseFloat(el("saleTl") ? el("saleTl").value : 0) || 0;
+        if (el("sumIdeaCost")) el("sumIdeaCost").innerText = `${unified.computeEurAmount(cost).toFixed(2)} €`;
+        if (el("sumIdeaSale")) el("sumIdeaSale").innerText = `${unified.computeEurAmount(saleTl).toFixed(2)} €`;
+      }
+
+      async function fetchLatestEurRate() {
+        if (el("rateSourceHint")) el("rateSourceHint").innerText = "Güncel EUR kuru alınıyor...";
+        try {
+          const resp = await fetch("https://open.er-api.com/v6/latest/EUR");
+          if (resp.ok) {
+            const data = await resp.json();
+            const r = parseFloat(data && data.rates ? data.rates.TRY : 0);
+            if (r > 10 && r < 1000) {
+              if (el("eurRate")) el("eurRate").value = r.toFixed(4);
+              if (el("rateSourceHint")) el("rateSourceHint").innerText = `Güncel EUR/TRY Piyasa Kuru (${new Date().toLocaleDateString("tr-TR")})`;
+              calcPricing(false);
+              return;
+            }
+          }
+        } catch (e) {}
+        if (el("rateSourceHint")) el("rateSourceHint").innerText = `Kayıtlı / Manuel Kur (${el("eurRate") ? el("eurRate").value : cfg.manuelEurKuru} TL)`;
+        calcPricing(false);
+      }
+
+      function renderPreviews() {
+        const grid = el("previewGrid");
+        if (!grid) return;
+        if (el("photoCountBadge")) el("photoCountBadge").innerText = `${selectedImages.length} seçili`;
+        grid.innerHTML = "";
+        selectedImages.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "preview-item";
+          const img = document.createElement("img");
+          img.src = item.dataUrl;
+          img.alt = item.name || `Görsel ${idx + 1}`;
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "preview-remove";
+          delBtn.innerText = "✕";
+          delBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            selectedImages.splice(idx, 1);
+            renderPreviews();
+          });
+          div.appendChild(img);
+          div.appendChild(delBtn);
+          grid.appendChild(div);
+        });
+      }
+
+      function readFileAsCompressedDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const rawDataUrl = String(reader.result || "");
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 1400;
+              let w = img.naturalWidth || img.width || 800;
+              let h = img.naturalHeight || img.height || 800;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                else { w = Math.round((w * maxSide) / h); h = maxSide; }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              if (!ctx) { resolve(rawDataUrl); return; }
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.86));
+            };
+            img.onerror = () => resolve(rawDataUrl);
+            img.src = rawDataUrl;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleFilesSelected(fileList) {
+        const files = Array.from(fileList || []).filter((f) => f && f.type && f.type.startsWith("image/"));
+        for (const f of files.slice(0, 8)) {
+          const dataUrl = await readFileAsCompressedDataUrl(f);
+          if (dataUrl) selectedImages.push({ name: f.name, dataUrl });
+        }
+        renderPreviews();
+      }
+
+      function toAsciiSlug(str) {
+        return String(str || "")
+          .replace(/ğ/g, "g").replace(/Ğ/g, "g").replace(/ü/g, "u").replace(/Ü/g, "u")
+          .replace(/ş/g, "s").replace(/Ş/g, "s").replace(/ı/g, "i").replace(/İ/g, "i")
+          .replace(/ö/g, "o").replace(/Ö/g, "o").replace(/ç/g, "c").replace(/Ç/g, "c")
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+
+      function formatProductTitleWithUnits(rawTitle) {
+        const cleaned = String(rawTitle || "").replace(/\s+/g, " ").trim();
+        if (!cleaned) return "";
+        const unitMap = { kg: "kg", gr: "gr", g: "g", mg: "mg", cm: "cm", mm: "mm", mt: "mt", m: "m", lt: "lt", l: "l", ml: "ml", cl: "cl", dl: "dl", cc: "cc" };
+        const separated = cleaned.replace(/(\d+(?:[.,]\d+)?)\s*(kg|gr|g|mg|cm|mm|mt|m|lt|l|ml|cl|dl|cc)\b/gi, (_, numPart, unitPart) => {
+          const uLower = String(unitPart || "").toLowerCase();
+          return `${numPart} ${unitMap[uLower] || uLower}`;
+        });
+        return separated.split(" ").filter(Boolean).map((tok) => {
+          const m = tok.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/);
+          if (!m) return tok;
+          const ch = m[0];
+          const upper = ch === "i" ? "İ" : ch.toLocaleUpperCase("tr-TR");
+          return tok.replace(ch, upper);
+        }).join(" ").trim();
+      }
+
+      function buildTargetFeedbackSummary(resJson, hedefler, imageCount, aiUsed) {
+        const lines = [];
+        let hasAnyError = false;
+        let hasAnySuccess = false;
+        if (aiUsed) {
+          lines.push("Gemini AI: ✓ SEO + GEO Görsel & İçerik Üretildi");
+        }
+        if (hedefler.sheets) {
+          if (resJson && resJson.sheets && resJson.sheets.ok) { hasAnySuccess = true; lines.push("Google Sheets: ✓ Başarılı"); }
+          else { hasAnyError = true; lines.push(`Google Sheets: ⚠️ Hata (${(resJson && resJson.sheets && (resJson.sheets.error || resJson.sheets.message)) || "Yanıt alınamadı"})`); }
+        }
+        if (hedefler.ideasoft) {
+          if (resJson && resJson.ideasoft && resJson.ideasoft.ok) {
+            hasAnySuccess = true;
+            const imgPart = resJson.ideasoft.imagesUploaded !== undefined ? ` • Görsel: ${resJson.ideasoft.imagesUploaded}/${imageCount}` : "";
+            lines.push(`IdeaSoft: ✓ Başarılı${imgPart}`);
+          } else {
+            hasAnyError = true;
+            lines.push(`IdeaSoft: ⚠️ Hata (${(resJson && resJson.ideasoft && (resJson.ideasoft.error || resJson.ideasoft.message)) || "Yanıt alınamadı"})`);
+          }
+        }
+        return { lines, hasAnyError, hasAnySuccess, isPartial: hasAnySuccess && hasAnyError };
+      }
+
+      async function submitProduct() {
+        const nameEl = el("prodName");
+        const rawNameVal = nameEl ? nameEl.value.trim() : "";
+        let prodName = formatProductTitleWithUnits(rawNameVal);
+        if (!prodName) {
+          setStatus("error", "❌ Lütfen önce <b>Ürün Adı</b> alanını doldurun.");
+          return;
+        }
+        const hedefler = {
+          sheets: el("chkSheets") ? Boolean(el("chkSheets").checked) : true,
+          ideasoft: el("chkIdeaSoft") ? Boolean(el("chkIdeaSoft").checked) : true,
+          trendyol: false
+        };
+        if (!hedefler.sheets && !hedefler.ideasoft) {
+          setStatus("error", "❌ Lütfen en az bir hedef seçin.");
+          return;
+        }
+
+        const gasUrl = ((el("cfgGasUrl") && el("cfgGasUrl").value) || cfg.gasUrl || DEFAULT_GAS_URL).trim();
+        const geminiApiKey = ((el("cfgGeminiKey") && el("cfgGeminiKey").value) || cfg.geminiApiKey || "").trim();
+        const allowCreativeTitle = el("cfgAiCreativeTitle") ? Boolean(el("cfgAiCreativeTitle").checked) : true;
+        const costTl = parseFloat(el("costTl") ? el("costTl").value : 0) || 0;
+        const saleTl = parseFloat(el("saleTl") ? el("saleTl").value : 0) || 0;
+        const kdv = parseFloat(el("vatPct") ? el("vatPct").value : 20) || 20;
+        const rate = parseFloat(el("eurRate") ? el("eurRate").value : 55.74) || 55.74;
+        const supplier = (el("supplierName") && el("supplierName").value) ? el("supplierName").value.trim() : "";
+        const sku = ((el("skuCode") && el("skuCode").value) ? el("skuCode").value.trim() : "") || generateSku(supplier);
+        const note = (el("rawNote") && el("rawNote").value) ? el("rawNote").value.trim() : "";
+        const stockAmount = parseInt(cfg.varsayilanStok, 10) || 10;
+        const brandId = (((el("cfgIdeaBrand") && el("cfgIdeaBrand").value) || cfg.ideasoftBrandId || "146551")).trim();
+        const categoryId = (((el("cfgIdeaCat") && el("cfgIdeaCat").value) || cfg.ideasoftCategoryId || "469958")).trim();
+
+        const b64List = selectedImages.map((x) => x.dataUrl).filter(Boolean);
+        const rawB64List = b64List.map((dUrl) => {
+          const idx = String(dUrl || "").indexOf(",");
+          return idx > -1 ? String(dUrl).slice(idx + 1).trim() : String(dUrl || "").trim();
+        }).filter(Boolean);
+
+        const baseImageItems = b64List.map((dUrl, idx) => {
+          const mimeMatch = String(dUrl || "").match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,/i);
+          const mimeType = mimeMatch ? mimeMatch[1].toLowerCase() : "image/jpeg";
+          const ext = mimeType.includes("png") ? "png" : (mimeType.includes("webp") ? "webp" : "jpg");
+          const commaIdx = String(dUrl || "").indexOf(",");
+          const pureB64 = commaIdx > -1 ? String(dUrl).slice(commaIdx + 1).trim() : String(dUrl || "").trim();
+          return {
+            index: idx,
+            sortOrder: idx + 1,
+            isMain: idx === 0,
+            fileName: `${sku || "urun"}_${idx + 1}.${ext}`,
+            seoFileName: toSeoFileSlug(prodName, sku, idx + 1),
+            altText: prodName,
+            geoNote: `${prodName} (${sku}) görsel görünümü ${idx + 1}`,
+            slotCode: `IMG_SLOT_${idx + 1}`,
+            mimeType,
+            dataUrl: dUrl,
+            base64: pureB64
+          };
+        });
+
+        const btn = el("uploadBtn");
+        if (btn) {
+          btn.disabled = true;
+          btn.innerText = "⏳ AI & Yükleme...";
+        }
+        setStatus("loading", geminiApiKey
+          ? "Gemini AI ürün bilgilerini ve görselleri analiz edip SEO + GEO açıklama hazırlıyor..."
+          : "Ürün bilgileri ve görseller hazırlanıp gönderiliyor...");
+
+        let aiUsed = false;
+        let aiResult = null;
+        if (geminiApiKey) {
+          aiResult = await generateWithGemini(geminiApiKey, prodName, note, sku, supplier, b64List, baseImageItems);
+          if (aiResult) {
+            aiUsed = true;
+            if (allowCreativeTitle && aiResult.urun_basligi) {
+              const candidateTitle = formatProductTitleWithUnits(sanitizeTextForSeoGeo(aiResult.urun_basligi));
+              if (candidateTitle && candidateTitle.length >= 4) {
+                prodName = candidateTitle;
+              }
+            }
+          }
+        }
+
+        const slottedPkg = buildSlottedSeoGeoPackage(prodName, note, sku, b64List.length, "KacmazFiyat", aiResult && aiResult.meta_keywords ? aiResult.meta_keywords : "");
+
+        const finalHtml = aiUsed
+          ? sanitizeRichHtml(aiResult.aciklama_html, prodName, note, sku, b64List.length)
+          : slottedPkg.aciklama_html;
+
+        const finalMetaTitle = aiUsed && aiResult.seo_baslik
+          ? limitSeoGeoLength(sanitizeTextForSeoGeo(aiResult.seo_baslik), 60)
+          : slottedPkg.seo_baslik;
+
+        const finalMetaDesc = aiUsed && aiResult.meta_aciklama
+          ? limitSeoGeoLength(sanitizeTextForSeoGeo(aiResult.meta_aciklama), 155)
+          : slottedPkg.meta_aciklama;
+
+        const finalKeywords = aiUsed && aiResult.meta_keywords
+          ? sanitizeTextForSeoGeo(aiResult.meta_keywords)
+          : slottedPkg.metaKeywords;
+
+        const aiAltList = aiUsed && Array.isArray(aiResult.gorsel_alt_listesi) ? aiResult.gorsel_alt_listesi : [];
+        const aiGeoList = aiUsed && Array.isArray(aiResult.gorsel_geo_listesi) ? aiResult.gorsel_geo_listesi : [];
+
+        const seoMetaItems = (Array.isArray(slottedPkg.metaList) ? slottedPkg.metaList : []).map((mItem, idx) => ({
+          gorsel_index: mItem.gorsel_index,
+          slot_kodu: mItem.slot_kodu,
+          seo_dosya_adi: toSeoFileSlug(prodName, sku, idx + 1),
+          alt_text: limitSeoGeoLength(sanitizeTextForSeoGeo(aiAltList[idx] || mItem.alt_text || prodName), 125),
+          geo_notu: limitSeoGeoLength(sanitizeTextForSeoGeo(aiGeoList[idx] || mItem.geo_notu || `${prodName} detay görünümü`), 180)
+        }));
+
+        const enrichedImageItems = baseImageItems.map((imgItem, idx) => {
+          const metaItem = seoMetaItems[idx] || {};
+          return Object.assign({}, imgItem, {
+            seoFileName: metaItem.seo_dosya_adi || imgItem.seoFileName,
+            altText: metaItem.alt_text || imgItem.altText,
+            geoNote: metaItem.geo_notu || imgItem.geoNote
+          });
+        });
+
+        const unifiedCalc = computeUnifiedPricing({
+          costTl,
+          profitPct: parseFloat(el("profitPct") ? el("profitPct").value : 0) || 0,
+          vatPct: kdv,
+          packagingTl: parseFloat(cfg.varsayilanAmbalaj) || 0,
+          paytrFeeTl: parseFloat(cfg.paytrKomisyon) || 0,
+          eurRate: rate
+        });
+        const costEur = unifiedCalc.computeEurAmount(unifiedCalc.costExVatTl);
+        const saleEur = unifiedCalc.computeEurAmount(unifiedCalc.computeSaleExVatTl(saleTl));
+
+        const payload = {
+          action: "WHATSAPP_URUN_YUKLE",
+          kaynak: "AsistanPRO_Mobil",
+          aiUsed,
+          gorsel_seo_metaverileri: seoMetaItems,
+          urun: {
+            stockCode: sku,
+            label: prodName,
+            urunAdi: prodName,
+            barkod: sku,
+            tedarikci: supplier,
+            brandId,
+            mainCategoryDistCode: categoryId,
+            buyingPrice: costEur,
+            price1: saleEur,
+            price2: saleEur,
+            tax: kdv,
+            currencyAbbr: "EUR",
+            stockAmount,
+            kategoriTipi: (aiUsed && aiResult.kategori_tipi) ? sanitizeTextForSeoGeo(aiResult.kategori_tipi) : slottedPkg.kategori_tipi,
+            details: finalHtml,
+            aciklama: finalHtml,
+            ekstraDetayHtml: slottedPkg.extraDetailHtml,
+            metaTitle: finalMetaTitle,
+            metaKeywords: finalKeywords,
+            metaDescription: finalMetaDesc,
+            searchKeywords: [finalKeywords, prodName.toLowerCase()].filter(Boolean).join(", "),
+            seoTagName: toAsciiSlug(prodName) || sku.toLowerCase(),
+            altText: (seoMetaItems[0] && seoMetaItems[0].alt_text) || prodName
+          },
+          gorsellerBase64: b64List,
+          gorsellerRawBase64: rawB64List,
+          gorsellerDetay: enrichedImageItems,
+          gorseller: b64List,
+          resimSayisi: b64List.length,
+          hedefler,
+          ayarlar: {
+            ideasoftDomain: (((el("cfgIdeaDomain") && el("cfgIdeaDomain").value) || cfg.ideasoftDomain || DEFAULT_IDEASOFT_DOMAIN)).trim(),
+            ideasoftAccessToken: (((el("cfgIdeaToken") && el("cfgIdeaToken").value) || cfg.ideasoftAccessToken || "")).trim(),
+            ideasoftCategoryId: categoryId,
+            ideasoftBrandId: brandId
+          }
+        };
+
+        try {
+          const resp = await fetch(gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const text = await resp.text();
+          let resJson = {};
+          try { resJson = JSON.parse(text); } catch (e) {}
+          if (!resp.ok || resJson.status === "error") {
+            throw new Error(resJson.message || resJson.error || `HTTP ${resp.status}`);
+          }
+          const feedback = buildTargetFeedbackSummary(resJson, hedefler, b64List.length, aiUsed);
+          if (el("newProductBtn")) el("newProductBtn").style.display = "inline-block";
+          setStatus(feedback.hasAnyError ? "error" : "success", `<b>${sku}</b> — ${feedback.lines.join(" | ")}`);
+        } catch (err) {
+          setStatus("error", `❌ Hata: ${err && err.message ? err.message : err}`);
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerText = "🚀 Seçili Platformlara Yükle";
+          }
+        }
+      }
+
+      function bindAllEvents() {
+        if (el("toggleSettingsBtn")) {
+          el("toggleSettingsBtn").addEventListener("click", async (e) => {
+            e.preventDefault();
+            const drawer = el("settingsPanel");
+            if (!drawer) return;
+            if (!drawer.classList.contains("open")) {
+              const ok = await verifySettingsPin(cfg.settingsPinHash || "");
+              if (!ok) return;
+            }
+            drawer.classList.toggle("open");
+          });
+        }
+
+        if (el("closeSettingsBtn")) {
+          el("closeSettingsBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            if (el("settingsPanel")) el("settingsPanel").classList.remove("open");
+          });
+        }
+
+        if (el("saveSettingsBtn")) {
+          el("saveSettingsBtn").addEventListener("click", async (e) => {
+            e.preventDefault();
+            const ok = await verifySettingsPin(cfg.settingsPinHash || "");
+            if (!ok) return;
+            const rawPin = el("cfgPinInput") ? el("cfgPinInput").value.trim() : "";
+            const nextPinHash = rawPin
+              ? await sha256Hex(rawPin)
+              : (cfg.settingsPinHash && confirm("Mevcut PIN kaldırılsın mı?") ? "" : (cfg.settingsPinHash || ""));
+            cfg = Object.assign({}, cfg, {
+              gasUrl: (el("cfgGasUrl") && el("cfgGasUrl").value.trim()) || DEFAULT_GAS_URL,
+              hedefKarMarji: parseFloat(el("cfgKar") ? el("cfgKar").value : 25) || 25,
+              varsayilanKdv: parseFloat(el("cfgKdv") ? el("cfgKdv").value : 20) || 20,
+              varsayilanAmbalaj: parseFloat(el("cfgAmbalaj") ? el("cfgAmbalaj").value : 5) || 0,
+              paytrKomisyon: parseFloat(el("cfgPaytr") ? el("cfgPaytr").value : 0) || 0,
+              varsayilanStok: parseInt(el("cfgStok") ? el("cfgStok").value : 10, 10) || 10,
+              ideasoftDomain: (el("cfgIdeaDomain") && el("cfgIdeaDomain").value.trim()) || DEFAULT_IDEASOFT_DOMAIN,
+              ideasoftAccessToken: el("cfgIdeaToken") ? el("cfgIdeaToken").value.trim() : "",
+              ideasoftCategoryId: (el("cfgIdeaCat") && el("cfgIdeaCat").value.trim()) || "469958",
+              ideasoftBrandId: (el("cfgIdeaBrand") && el("cfgIdeaBrand").value.trim()) || "146551",
+              geminiApiKey: el("cfgGeminiKey") ? el("cfgGeminiKey").value.trim() : "",
+              aiCreativeTitleFromShortName: Boolean(el("cfgAiCreativeTitle") && el("cfgAiCreativeTitle").checked),
+              manuelEurKuru: parseFloat(el("eurRate") ? el("eurRate").value : 55.74) || 55.74,
+              settingsPinHash: nextPinHash
+            });
+            try {
+              if (typeof localStorage !== "undefined") localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+            } catch (err) {}
+            updatePinHint();
+            if (el("settingsPanel")) el("settingsPanel").classList.remove("open");
+            setStatus("success", "✅ Ayarlar kaydedildi.");
+          });
+        }
+
+        if (el("resetSettingsBtn")) {
+          el("resetSettingsBtn").addEventListener("click", async (e) => {
+            e.preventDefault();
+            if (!(await verifySettingsPin(cfg.settingsPinHash || ""))) return;
+            if (!confirm("Ayarlar sıfırlansın mı?")) return;
+            cfg = getDefaultConfig();
+            try {
+              if (typeof localStorage !== "undefined") localStorage.removeItem(CFG_KEY);
+            } catch (err) {}
+            populateFormFromCfg();
+            calcPricing(true);
+          });
+        }
+
+        if (el("pickGalleryBtn") && el("galleryInput")) {
+          el("pickGalleryBtn").addEventListener("click", (e) => { e.preventDefault(); el("galleryInput").click(); });
+        }
+        if (el("pickCameraBtn") && el("cameraInput")) {
+          el("pickCameraBtn").addEventListener("click", (e) => { e.preventDefault(); el("cameraInput").click(); });
+        }
+        if (el("galleryInput")) {
+          el("galleryInput").addEventListener("change", (e) => handleFilesSelected(e.target.files));
+        }
+        if (el("cameraInput")) {
+          el("cameraInput").addEventListener("change", (e) => handleFilesSelected(e.target.files));
+        }
+        if (el("clearPhotosBtn")) {
+          el("clearPhotosBtn").addEventListener("click", (e) => { e.preventDefault(); selectedImages = []; renderPreviews(); });
+        }
+        if (el("supplierName") && el("skuCode")) {
+          el("supplierName").addEventListener("input", () => { el("skuCode").value = generateSku(el("supplierName").value); });
+        }
+        if (el("costTl")) {
+          el("costTl").addEventListener("input", () => calcPricing(true));
+        }
+        if (el("profitPct")) {
+          el("profitPct").addEventListener("input", () => calcPricing(true));
+        }
+        if (el("vatPct")) {
+          el("vatPct").addEventListener("change", () => calcPricing(true));
+        }
+        if (el("eurRate")) {
+          el("eurRate").addEventListener("input", () => calcPricing(false));
+        }
+        if (el("saleTl")) {
+          el("saleTl").addEventListener("input", () => calcPricing(false));
+        }
+        if (el("refreshRateBtn")) {
+          el("refreshRateBtn").addEventListener("click", (e) => { e.preventDefault(); fetchLatestEurRate(); });
+        }
+        if (el("uploadBtn")) {
+          el("uploadBtn").addEventListener("click", (e) => { e.preventDefault(); submitProduct(); });
+        }
+        if (el("newProductBtn")) {
+          el("newProductBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            selectedImages = [];
+            renderPreviews();
+            if (el("prodName")) el("prodName").value = "";
+            el("newProductBtn").style.display = "none";
+          });
+        }
+      }
+
+      syncViewportHeight();
+      bindAllEvents();
+      populateFormFromCfg();
+      calcPricing(true);
+      fetchLatestEurRate();
+    })();
+  </script>
+</body>
+</html>
