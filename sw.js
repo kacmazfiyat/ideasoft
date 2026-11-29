@@ -1,4 +1,4 @@
-const CACHE_NAME = "asistan-pro-pwa-v1";
+const CACHE_NAME = "asistan-pro-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",

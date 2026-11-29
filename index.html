@@ -32,29 +32,22 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100%;
-      height: 100%;
-      overflow: hidden;
+      max-width: 100vw;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 640px;
-      height: 100dvh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      overflow: hidden;
-      position: relative;
+      padding-bottom: 92px;
     }
 
     .topbar {
-      flex: 0 0 auto;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       width: 100%;
       background: rgba(15, 23, 42, 0.98);
       border-bottom: 1px solid var(--border);
@@ -64,7 +57,6 @@
       justify-content: space-between;
       flex-wrap: nowrap;
       gap: 8px;
-      z-index: 20;
     }
 
     .brand {
@@ -104,21 +96,20 @@
       line-height: 1.2;
     }
 
-    .app-scroll {
-      flex: 1 1 auto;
-      min-height: 0;
+    .container {
       width: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
+      max-width: 640px;
+      margin: 0 auto;
       padding: 12px 14px 16px 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      overflow-x: hidden;
     }
 
     .card {
       width: 100%;
+      flex: 0 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -323,17 +314,21 @@
       flex-shrink: 0;
     }
 
-    .app-footer {
-      flex: 0 0 auto;
+    .sticky-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
       width: 100%;
       background: rgba(15, 23, 42, 0.98);
       border-top: 1px solid var(--border);
       padding: 8px 14px 10px 14px;
-      z-index: 20;
     }
 
-    .app-footer-inner {
-      width: 100%;
+    .sticky-footer-inner {
+      max-width: 640px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -405,221 +400,219 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="dot"></span>
-        <span>Asistan PRO Mobil</span>
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Asistan PRO Mobil</span>
+    </div>
+    <button type="button" class="top-btn" id="toggleSettingsBtn">⚙️ Ayarlar</button>
+  </div>
+
+  <div class="container">
+    <div class="card settings-drawer" id="settingsPanel">
+      <div class="card-title">
+        <span>⚙️ Sunucu, Kur & Mağaza Ayarları</span>
+        <button type="button" class="btn-ghost" id="closeSettingsBtn" style="padding:6px 10px; font-size:11.5px;">Kapat</button>
       </div>
-      <button type="button" class="top-btn" id="toggleSettingsBtn">⚙️ Ayarlar</button>
-    </header>
 
-    <main class="app-scroll" id="appScroll">
-      <div class="card settings-drawer" id="settingsPanel">
-        <div class="card-title">
-          <span>⚙️ Sunucu, Kur & Mağaza Ayarları</span>
-          <button type="button" class="btn-ghost" id="closeSettingsBtn" style="padding:6px 10px; font-size:11.5px;">Kapat</button>
-        </div>
+      <div>
+        <label for="cfgGasUrl">Google Apps Script Web App URL</label>
+        <input type="text" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
 
+      <div class="grid-3">
         <div>
-          <label for="cfgGasUrl">Google Apps Script Web App URL</label>
-          <input type="text" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          <label for="cfgKar">Hedef Kâr (%)</label>
+          <input type="number" id="cfgKar" step="0.1" value="25" />
         </div>
-
-        <div class="grid-3">
-          <div>
-            <label for="cfgKar">Hedef Kâr (%)</label>
-            <input type="number" id="cfgKar" step="0.1" value="25" />
-          </div>
-          <div>
-            <label for="cfgKdv">Varsayılan KDV (%)</label>
-            <select id="cfgKdv">
-              <option value="1">%1</option>
-              <option value="10">%10</option>
-              <option value="20" selected>%20</option>
-            </select>
-          </div>
-          <div>
-            <label for="cfgAmbalaj">Ambalaj (₺)</label>
-            <input type="number" id="cfgAmbalaj" step="0.01" value="5" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="cfgPaytr">PayTR Sabit Ücret (₺)</label>
-            <input type="number" id="cfgPaytr" step="0.01" value="0" />
-          </div>
-          <div>
-            <label for="cfgStok">Varsayılan Stok</label>
-            <input type="number" id="cfgStok" step="1" value="10" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="cfgIdeaDomain">IdeaSoft Mağaza URL</label>
-            <input type="text" id="cfgIdeaDomain" placeholder="https://amazonavm.myideasoft.com" />
-          </div>
-          <div>
-            <label for="cfgIdeaToken">IdeaSoft Access Token</label>
-            <input type="password" id="cfgIdeaToken" placeholder="Bearer token (opsiyonel)" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="cfgIdeaCat">IdeaSoft Kategori ID</label>
-            <input type="text" id="cfgIdeaCat" value="469958" />
-          </div>
-          <div>
-            <label for="cfgIdeaBrand">IdeaSoft Marka ID</label>
-            <input type="text" id="cfgIdeaBrand" value="146551" />
-          </div>
-        </div>
-
         <div>
-          <label for="cfgGeminiKey">Gemini API Key (Başlık, Görsel Analizi & Açıklama İçin)</label>
-          <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
+          <label for="cfgKdv">Varsayılan KDV (%)</label>
+          <select id="cfgKdv">
+            <option value="1">%1</option>
+            <option value="10">%10</option>
+            <option value="20" selected>%20</option>
+          </select>
         </div>
-
         <div>
-          <label for="cfgPinInput">Ayarlar PIN Kodu (Yeni PIN Belirle / Güncelle — Boşsa Kaldırılır)</label>
-          <input type="password" id="cfgPinInput" placeholder="Örn: 1234 (opsiyonel)" autocomplete="new-password" />
-          <div class="hint" id="pinStatusHint">PIN durumu kontrol ediliyor...</div>
+          <label for="cfgAmbalaj">Ambalaj (₺)</label>
+          <input type="number" id="cfgAmbalaj" step="0.01" value="5" />
         </div>
+      </div>
 
-        <label class="check-row" style="padding:8px 10px;">
-          <input type="checkbox" id="cfgAiCreativeTitle" checked />
-          <span>Gemini AI ile ürün adı, not ve görsellerden satış/SEO/GEO odaklı başlık ve açıklama üret</span>
+      <div class="grid-2">
+        <div>
+          <label for="cfgPaytr">PayTR Sabit Ücret (₺)</label>
+          <input type="number" id="cfgPaytr" step="0.01" value="0" />
+        </div>
+        <div>
+          <label for="cfgStok">Varsayılan Stok</label>
+          <input type="number" id="cfgStok" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="cfgIdeaDomain">IdeaSoft Mağaza URL</label>
+          <input type="text" id="cfgIdeaDomain" placeholder="https://amazonavm.myideasoft.com" />
+        </div>
+        <div>
+          <label for="cfgIdeaToken">IdeaSoft Access Token</label>
+          <input type="password" id="cfgIdeaToken" placeholder="Bearer token (opsiyonel)" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="cfgIdeaCat">IdeaSoft Kategori ID</label>
+          <input type="text" id="cfgIdeaCat" value="469958" />
+        </div>
+        <div>
+          <label for="cfgIdeaBrand">IdeaSoft Marka ID</label>
+          <input type="text" id="cfgIdeaBrand" value="146551" />
+        </div>
+      </div>
+
+      <div>
+        <label for="cfgGeminiKey">Gemini API Key (Başlık, Görsel Analizi & Açıklama İçin)</label>
+        <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
+      </div>
+
+      <div>
+        <label for="cfgPinInput">Ayarlar PIN Kodu (Yeni PIN Belirle / Güncelle — Boşsa Kaldırılır)</label>
+        <input type="password" id="cfgPinInput" placeholder="Örn: 1234 (opsiyonel)" autocomplete="new-password" />
+        <div class="hint" id="pinStatusHint">PIN durumu kontrol ediliyor...</div>
+      </div>
+
+      <label class="check-row" style="padding:8px 10px;">
+        <input type="checkbox" id="cfgAiCreativeTitle" checked />
+        <span>Gemini AI ile ürün adı, not ve görsellerden satış/SEO/GEO odaklı başlık ve açıklama üret</span>
+      </label>
+
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" id="saveSettingsBtn">💾 Ayarları Telefona Kaydet</button>
+        <button type="button" class="btn-ghost" id="resetSettingsBtn">🔄 Ayarları Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🖼️ 1. Ürün Görselleri</span>
+        <span id="photoCountBadge" style="font-size:11.5px; color:#cbd5e1;">0 seçili</span>
+      </div>
+
+      <div class="photo-picker">
+        <div style="font-size:13px; font-weight:800; color:#e2e8f0;">
+          WhatsApp'tan kaydettiğiniz veya galerideki fotoğrafları seçin
+        </div>
+        <div class="hint">Birden fazla fotoğraf seçebilirsiniz; ilk fotoğraf vitrin görseli olur.</div>
+        <div class="photo-actions">
+          <button type="button" class="btn-secondary" id="pickGalleryBtn">📁 Galeri / Dosya Seç</button>
+          <button type="button" class="btn-ghost" id="pickCameraBtn">📷 Kamera</button>
+          <button type="button" class="btn-ghost" id="clearPhotosBtn">🗑️ Temizle</button>
+        </div>
+        <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" />
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+      </div>
+
+      <div class="preview-grid" id="previewGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📦 2. Ürün Bilgileri & Toptancı Notu</span></div>
+
+      <div style="margin-bottom:10px;">
+        <label for="prodName">Ürün Adı</label>
+        <input type="text" id="prodName" placeholder="Örn: 3 Katmanlı Petek Wok Tava 24 Cm" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label for="rawNote">Toptancı Notu / Kısa Özellikler (Opsiyonel)</label>
+        <textarea id="rawNote" rows="2" placeholder="WhatsApp'tan kopyaladığınız not veya özellikler..."></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="supplierName">Tedarikçi (Opsiyonel)</label>
+          <input type="text" id="supplierName" placeholder="Örn: Akpa / WhatsApp" />
+        </div>
+        <div>
+          <label for="skuCode">Stok Kodu / Barkod</label>
+          <input type="text" id="skuCode" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>💶 3. Fiyat, KDV & EUR Kuru</span>
+        <button type="button" class="btn-ghost" id="refreshRateBtn" style="padding:5px 10px; font-size:11.5px;">↻ Kur Çek</button>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="costTl">Alış Fiyatı (TL)</label>
+          <input type="number" id="costTl" step="0.01" placeholder="0.00" />
+        </div>
+        <div>
+          <label for="profitPct">Kâr (%)</label>
+          <input type="number" id="profitPct" step="0.1" value="25" />
+        </div>
+        <div>
+          <label for="vatPct">KDV (%)</label>
+          <select id="vatPct">
+            <option value="1">%1</option>
+            <option value="10">%10</option>
+            <option value="20" selected>%20</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label for="saleTl">Önerilen / Satış Fiyatı (TL)</label>
+          <input type="number" id="saleTl" step="0.01" placeholder="0.00" />
+        </div>
+        <div>
+          <label for="eurRate">EUR / TRY Kuru</label>
+          <input type="number" id="eurRate" step="0.0001" value="55.74" />
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-cell">
+          <div class="summary-label">IdeaSoft Maliyet (EUR)</div>
+          <div class="summary-val" id="sumIdeaCost">0.00 €</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">IdeaSoft Satış (EUR)</div>
+          <div class="summary-val" id="sumIdeaSale">0.00 €</div>
+        </div>
+      </div>
+      <div class="hint" id="rateSourceHint">Kur kaynağı bekleniyor...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🚀 4. Yükleme Hedefleri</span></div>
+      <div class="targets-row">
+        <label class="check-row">
+          <input type="checkbox" id="chkSheets" checked />
+          <span>📊 Google Sheets + Drive</span>
         </label>
-
-        <div class="grid-2">
-          <button type="button" class="btn-secondary" id="saveSettingsBtn">💾 Ayarları Telefona Kaydet</button>
-          <button type="button" class="btn-ghost" id="resetSettingsBtn">🔄 Ayarları Sıfırla</button>
-        </div>
+        <label class="check-row">
+          <input type="checkbox" id="chkIdeaSoft" checked />
+          <span>🛒 IdeaSoft Mağazam</span>
+        </label>
       </div>
+    </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🖼️ 1. Ürün Görselleri</span>
-          <span id="photoCountBadge" style="font-size:11.5px; color:#cbd5e1;">0 seçili</span>
-        </div>
+    <div class="status-box" id="statusBox"></div>
+  </div>
 
-        <div class="photo-picker">
-          <div style="font-size:13px; font-weight:800; color:#e2e8f0;">
-            WhatsApp'tan kaydettiğiniz veya galerideki fotoğrafları seçin
-          </div>
-          <div class="hint">Birden fazla fotoğraf seçebilirsiniz; ilk fotoğraf vitrin görseli olur.</div>
-          <div class="photo-actions">
-            <button type="button" class="btn-secondary" id="pickGalleryBtn">📁 Galeri / Dosya Seç</button>
-            <button type="button" class="btn-ghost" id="pickCameraBtn">📷 Kamera</button>
-            <button type="button" class="btn-ghost" id="clearPhotosBtn">🗑️ Temizle</button>
-          </div>
-          <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" />
-          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
-        </div>
-
-        <div class="preview-grid" id="previewGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📦 2. Ürün Bilgileri & Toptancı Notu</span></div>
-
-        <div style="margin-bottom:10px;">
-          <label for="prodName">Ürün Adı</label>
-          <input type="text" id="prodName" placeholder="Örn: 3 Katmanlı Petek Wok Tava 24 Cm" />
-        </div>
-
-        <div style="margin-bottom:10px;">
-          <label for="rawNote">Toptancı Notu / Kısa Özellikler (Opsiyonel)</label>
-          <textarea id="rawNote" rows="2" placeholder="WhatsApp'tan kopyaladığınız not veya özellikler..."></textarea>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="supplierName">Tedarikçi (Opsiyonel)</label>
-            <input type="text" id="supplierName" placeholder="Örn: Akpa / WhatsApp" />
-          </div>
-          <div>
-            <label for="skuCode">Stok Kodu / Barkod</label>
-            <input type="text" id="skuCode" />
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>💶 3. Fiyat, KDV & EUR Kuru</span>
-          <button type="button" class="btn-ghost" id="refreshRateBtn" style="padding:5px 10px; font-size:11.5px;">↻ Kur Çek</button>
-        </div>
-
-        <div class="grid-3">
-          <div>
-            <label for="costTl">Alış Fiyatı (TL)</label>
-            <input type="number" id="costTl" step="0.01" placeholder="0.00" />
-          </div>
-          <div>
-            <label for="profitPct">Kâr (%)</label>
-            <input type="number" id="profitPct" step="0.1" value="25" />
-          </div>
-          <div>
-            <label for="vatPct">KDV (%)</label>
-            <select id="vatPct">
-              <option value="1">%1</option>
-              <option value="10">%10</option>
-              <option value="20" selected>%20</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:10px;">
-          <div>
-            <label for="saleTl">Önerilen / Satış Fiyatı (TL)</label>
-            <input type="number" id="saleTl" step="0.01" placeholder="0.00" />
-          </div>
-          <div>
-            <label for="eurRate">EUR / TRY Kuru</label>
-            <input type="number" id="eurRate" step="0.0001" value="55.74" />
-          </div>
-        </div>
-
-        <div class="summary-box">
-          <div class="summary-cell">
-            <div class="summary-label">IdeaSoft Maliyet (EUR)</div>
-            <div class="summary-val" id="sumIdeaCost">0.00 €</div>
-          </div>
-          <div class="summary-cell">
-            <div class="summary-label">IdeaSoft Satış (EUR)</div>
-            <div class="summary-val" id="sumIdeaSale">0.00 €</div>
-          </div>
-        </div>
-        <div class="hint" id="rateSourceHint">Kur kaynağı bekleniyor...</div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>🚀 4. Yükleme Hedefleri</span></div>
-        <div class="targets-row">
-          <label class="check-row">
-            <input type="checkbox" id="chkSheets" checked />
-            <span>📊 Google Sheets + Drive</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="chkIdeaSoft" checked />
-            <span>🛒 IdeaSoft Mağazam</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="status-box" id="statusBox"></div>
-    </main>
-
-    <footer class="app-footer">
-      <div class="app-footer-inner">
-        <button type="button" class="btn-new-product" id="newProductBtn">➕ Yeni Ürünü Yükle</button>
-        <button type="button" class="btn-submit" id="uploadBtn">🚀 Seçili Platformlara Yükle</button>
-      </div>
-    </footer>
+  <div class="sticky-footer">
+    <div class="sticky-footer-inner">
+      <button type="button" class="btn-new-product" id="newProductBtn">➕ Yeni Ürünü Yükle</button>
+      <button type="button" class="btn-submit" id="uploadBtn">🚀 Seçili Platformlara Yükle</button>
+    </div>
   </div>
 
   <script>
@@ -635,21 +628,6 @@
       const CFG_KEY = "asistan_mobil_cfg_v1";
 
       const el = (id) => document.getElementById(id);
-
-      function syncViewportHeight() {
-        const shell = document.querySelector(".app-shell");
-        if (!shell) return;
-        const vv = window.visualViewport;
-        const h = vv && vv.height ? Math.round(vv.height) : window.innerHeight;
-        if (h && h > 240) {
-          shell.style.height = `${h}px`;
-        }
-      }
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", syncViewportHeight);
-      }
-      window.addEventListener("resize", syncViewportHeight);
 
       function setStatus(type, htmlMsg) {
         const box = el("statusBox");
@@ -1566,7 +1544,6 @@
         }
       }
 
-      syncViewportHeight();
       bindAllEvents();
       populateFormFromCfg();
       calcPricing(true);
